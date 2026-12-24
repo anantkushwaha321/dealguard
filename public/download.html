@@ -486,9 +486,29 @@
       transform: translateY(0);
     }
     .dock-btn.is-on {
-      background: var(--ink);
-      color: var(--bg);
+      background: #eae7df;
+      color: #05050a;
       font-weight: 700;
+    }
+    .dock-btn.is-on:hover {
+      background: #fafafa;
+      color: #05050a;
+    }
+    .tour-progress {
+      width: 100%;
+      max-width: 240px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(234, 231, 223, 0.12);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .tour-progress.active { opacity: 1; }
+    .tour-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
     }
     .dock-div {
       width: 1px;
@@ -766,6 +786,7 @@
   <!-- Bottom Floating Capsule Dock -->
   <div class="bottom-wrap">
     <div class="hint-line" id="hint-line">DRAG ORBIT &middot; SCROLL CYCLE &middot; CLICK DOWNLOAD</div>
+    <div class="tour-progress" id="tour-progress" aria-hidden="true"><div class="tour-progress-fill" id="tour-fill"></div></div>
     <nav class="archive-nav" aria-label="Archive navigation">
       <button class="dock-btn" id="prev-btn" type="button" aria-label="Previous" data-hover>&larr;</button>
       <a class="dock-btn" href="/" data-hover>EXPLORE</a>
@@ -927,11 +948,7 @@
             : "DRAG ORBIT \u00B7 SCROLL CYCLE \u00B7 CLICK DOWNLOAD";
 
           if (isLast && tourTimer) {
-            clearInterval(tourTimer);
-            tourTimer = null;
-            var tBtn = document.getElementById("tour-btn");
-            tBtn.classList.remove("is-on");
-            tBtn.innerHTML = "&#9655; TOUR";
+            stopTour();
           }
 
           morphTo(s.shape);
@@ -1236,18 +1253,53 @@
       document.getElementById("next-btn").addEventListener("click", function () { renderSlide(current + 1); });
 
       var tourBtn = document.getElementById("tour-btn");
-      tourBtn.addEventListener("click", function () {
+      var tourProgress = document.getElementById("tour-progress");
+      var tourFill = document.getElementById("tour-fill");
+      var TOUR_MS = 3600;
+
+      function animateTourBar() {
+        tourFill.style.transition = "none";
+        tourFill.style.width = "0%";
+        void tourFill.offsetWidth;
+        tourFill.style.transition = "width " + TOUR_MS + "ms linear";
+        tourFill.style.width = "100%";
+      }
+
+      function stopTour() {
         if (tourTimer) {
           clearInterval(tourTimer);
           tourTimer = null;
-          tourBtn.classList.remove("is-on");
-          tourBtn.innerHTML = "&#9655; TOUR";
-        } else {
-          tourBtn.classList.add("is-on");
-          tourBtn.innerHTML = "&#10074;&#10074; TOUR";
-          if (current === slides.length - 1) renderSlide(0);
-          tourTimer = setInterval(function () { renderSlide(current + 1); }, 5200);
         }
+        tourBtn.classList.remove("is-on");
+        tourBtn.innerHTML = "&#9655; TOUR";
+        tourProgress.classList.remove("active");
+        tourFill.style.transition = "none";
+        tourFill.style.width = "0%";
+      }
+
+      function startTour() {
+        tourBtn.classList.add("is-on");
+        tourBtn.innerHTML = "&#10074;&#10074; STOP";
+        tourProgress.classList.add("active");
+        if (current >= slides.length - 1) {
+          renderSlide(0);
+        } else {
+          renderSlide(current + 1);
+        }
+        animateTourBar();
+        tourTimer = setInterval(function () {
+          if (current >= slides.length - 1) {
+            stopTour();
+            return;
+          }
+          renderSlide(current + 1);
+          animateTourBar();
+        }, TOUR_MS);
+      }
+
+      tourBtn.addEventListener("click", function () {
+        if (tourTimer) stopTour();
+        else startTour();
       });
 
       var modal = document.getElementById("help-modal");
