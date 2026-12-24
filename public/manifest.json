@@ -1,0 +1,10 @@
+{
+  "name": "DealGuard — Brand Deal Contract Scanner",
+  "short_name": "DealGuard",
+  "description": "Catch perpetuity, unpaid whitelisting, AI cloning, and Net-90 traps inside creator and UGC brand deals. 100% browser-side.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#b93815",
+  "orientation": "portrait-primary"
+}

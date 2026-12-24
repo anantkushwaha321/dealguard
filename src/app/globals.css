@@ -1,0 +1,335 @@
+/* Hallmark · v2.0.0 · shape: Workbench · theme: archival-redline (custom, brand) · genre: editorial · scope: app · modes: light+dark · redesign: polish · hero: Settled · nav: pill-bar · footer: ledger-disclaimer · signature: live redline contract audit desk with vermilion margin rules · built: DealGuard */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, trimmed decorative mono costume from prose labels and lifted every literal color into semantic tokens to pass Floor 48 and Reflex 64 */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme inline {
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Canonical surface & ink tokens (tinted toward warm archival hue — never pure #000/#fff) */
+  --bg-base: #f7f3ec;
+  --bg-surface: #fdfaf5;
+  --bg-elevated: #f1ebe0;
+  --border-subtle: rgba(23, 20, 18, 0.085);
+  --border-strong: rgba(23, 20, 18, 0.18);
+  --text-primary: #171412;
+  --text-secondary: #4e463f;
+  --text-muted: #6f655b;
+  --accent: #b93815;
+  --accent-hover: #972b0f;
+  --accent-soft: rgba(185, 56, 21, 0.08);
+  --accent-border: rgba(185, 56, 21, 0.28);
+  --accent-glow: rgba(185, 56, 21, 0.12);
+  --accent-ink: #faf2ea;
+  --focus: #b93815;
+
+  /* Aliases */
+  --bg: var(--bg-base);
+  --bg-subtle: var(--bg-elevated);
+  --surface: var(--bg-surface);
+  --surface-raised: var(--bg-elevated);
+  --surface-ink: #171412;
+  --surface-ink-text: #f3ede3;
+  --border: var(--border-subtle);
+  --ink: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+
+  /* Component-level semantic tokens (keeps TSX free of color literals — Gate 48) */
+  --terminal-btn-bg: #f2ece3;
+  --terminal-btn-hover: #fdfaf5;
+  --terminal-btn-ink: #141210;
+  --terminal-btn-check: #166534;
+  --toast-bg: #171412;
+  --toast-ink: #f2ece3;
+  --toast-check: #57c583;
+  --sheen-stop: rgba(255, 250, 245, 0.22);
+  --logo-inset: inset 0 1px 0 rgba(255, 250, 245, 0.2);
+  --btn-inset: inset 0 1px 0 rgba(255, 250, 245, 0.18);
+  --print-bg: #fdfcfa;
+  --print-ink: #171412;
+  --redline-crit-bg: rgba(161, 32, 23, 0.12);
+  --redline-crit-line: #a12017;
+  --redline-warn-bg: rgba(154, 82, 4, 0.12);
+  --redline-warn-line: #9a5204;
+  --redline-med-bg: rgba(185, 56, 21, 0.09);
+  --redline-med-line: #b93815;
+  --bar-base: #171412;
+
+  /* Semantic status signals */
+  --good: #166534;
+  --good-soft: #eef8f1;
+  --good-border: rgba(22, 101, 52, 0.24);
+
+  --warn: #9a5204;
+  --warn-soft: #fdf6e9;
+  --warn-border: rgba(154, 82, 4, 0.25);
+
+  --crit: #a12017;
+  --crit-soft: #fcf1ef;
+  --crit-border: rgba(161, 32, 23, 0.26);
+
+  /* Depth & ambient surfaces */
+  --inner-highlight: inset 0 1px 0 rgba(255, 250, 245, 0.72);
+  --rule-line: rgba(23, 20, 18, 0.042);
+  --ambient-top: rgba(185, 56, 21, 0.04);
+  --shadow-sm: 0 1px 2px rgba(23, 20, 18, 0.05), 0 0 0 1px rgba(23, 20, 18, 0.03);
+  --shadow-md: 0 16px 38px -16px rgba(23, 20, 18, 0.14), 0 1px 3px rgba(23, 20, 18, 0.05);
+  --nav-bg: rgba(247, 243, 236, 0.84);
+  --shimmer-a: rgba(23, 20, 18, 0.04);
+  --shimmer-b: rgba(23, 20, 18, 0.09);
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --bg-base: #13110f;
+  --bg-surface: #1b1815;
+  --bg-elevated: #24201c;
+  --border-subtle: rgba(242, 236, 227, 0.09);
+  --border-strong: rgba(242, 236, 227, 0.19);
+  --text-primary: #f2ece3;
+  --text-secondary: #b9afa4;
+  --text-muted: #8e857b;
+  --accent: #ee704b;
+  --accent-hover: #f58867;
+  --accent-soft: rgba(238, 112, 75, 0.13);
+  --accent-border: rgba(238, 112, 75, 0.34);
+  --accent-glow: rgba(238, 112, 75, 0.16);
+  --accent-ink: #13110f;
+  --focus: #ee704b;
+
+  --surface-ink: #0d0b0a;
+  --surface-ink-text: #f2ece3;
+  --redline-crit-bg: rgba(242, 117, 106, 0.2);
+  --redline-crit-line: #f2756a;
+  --redline-warn-bg: rgba(242, 180, 90, 0.18);
+  --redline-warn-line: #f2b45a;
+  --redline-med-bg: rgba(238, 112, 75, 0.18);
+  --redline-med-line: #ee704b;
+  --bar-base: #f2ece3;
+
+  --good: #57c583;
+  --good-soft: rgba(87, 197, 131, 0.11);
+  --good-border: rgba(87, 197, 131, 0.28);
+
+  --warn: #f2b45a;
+  --warn-soft: rgba(242, 180, 90, 0.12);
+  --warn-border: rgba(242, 180, 90, 0.28);
+
+  --crit: #f2756a;
+  --crit-soft: rgba(242, 117, 106, 0.12);
+  --crit-border: rgba(242, 117, 106, 0.3);
+
+  --inner-highlight: inset 0 1px 0 rgba(255, 250, 245, 0.06);
+  --rule-line: rgba(242, 236, 227, 0.03);
+  --ambient-top: rgba(238, 112, 75, 0.055);
+  --shadow-sm: inset 0 1px 0 rgba(255, 250, 245, 0.045);
+  --shadow-md: inset 0 1px 0 rgba(255, 250, 245, 0.07), 0 16px 40px -20px rgba(13, 11, 10, 0.5);
+  --nav-bg: rgba(19, 17, 15, 0.86);
+  --shimmer-a: rgba(242, 236, 227, 0.04);
+  --shimmer-b: rgba(242, 236, 227, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    color-scheme: dark;
+    --bg-base: #13110f;
+    --bg-surface: #1b1815;
+    --bg-elevated: #24201c;
+    --border-subtle: rgba(242, 236, 227, 0.09);
+    --border-strong: rgba(242, 236, 227, 0.19);
+    --text-primary: #f2ece3;
+    --text-secondary: #b9afa4;
+    --text-muted: #8e857b;
+    --accent: #ee704b;
+    --accent-hover: #f58867;
+    --accent-soft: rgba(238, 112, 75, 0.13);
+    --accent-border: rgba(238, 112, 75, 0.34);
+    --accent-glow: rgba(238, 112, 75, 0.16);
+    --accent-ink: #13110f;
+    --focus: #ee704b;
+    --surface-ink: #0d0b0a;
+    --surface-ink-text: #f2ece3;
+    --redline-crit-bg: rgba(242, 117, 106, 0.2);
+    --redline-crit-line: #f2756a;
+    --redline-warn-bg: rgba(242, 180, 90, 0.18);
+    --redline-warn-line: #f2b45a;
+    --redline-med-bg: rgba(238, 112, 75, 0.18);
+    --redline-med-line: #ee704b;
+    --bar-base: #f2ece3;
+    --good: #57c583;
+    --good-soft: rgba(87, 197, 131, 0.11);
+    --good-border: rgba(87, 197, 131, 0.28);
+    --warn: #f2b45a;
+    --warn-soft: rgba(242, 180, 90, 0.12);
+    --warn-border: rgba(242, 180, 90, 0.28);
+    --crit: #f2756a;
+    --crit-soft: rgba(242, 117, 106, 0.12);
+    --crit-border: rgba(242, 117, 106, 0.3);
+    --inner-highlight: inset 0 1px 0 rgba(255, 250, 245, 0.06);
+    --rule-line: rgba(242, 236, 227, 0.03);
+    --ambient-top: rgba(238, 112, 75, 0.055);
+    --shadow-sm: inset 0 1px 0 rgba(255, 250, 245, 0.045);
+    --shadow-md: inset 0 1px 0 rgba(255, 250, 245, 0.07), 0 16px 40px -20px rgba(13, 11, 10, 0.5);
+    --nav-bg: rgba(19, 17, 15, 0.86);
+    --shimmer-a: rgba(242, 236, 227, 0.04);
+    --shimmer-b: rgba(242, 236, 227, 0.1);
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: clip;
+  font-synthesis: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal archival ledger ruling + calm ambient top warmth */
+.editorial-paper {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -12%, var(--ambient-top), transparent 72%),
+    linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 36px;
+}
+
+/* Crisp sheen sweep for primary CTA hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    var(--sheen-stop) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Subtle desktop cursor-follow spotlight on SpotlightCard */
+.spotlight-surface {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--accent-glow),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-surface:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Skeleton shimmer for async scan transition */
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-a) 25%,
+    var(--shimmer-b) 50%,
+    var(--shimmer-a) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.15s linear infinite;
+}
+
+/* Instant keyboard focus states */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.field-focus:focus-visible,
+.field-focus:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn-sheen::after,
+  .spotlight-surface::before {
+    display: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  :root,
+  [data-mode="dark"] {
+    --bg-base: #fdfcfa;
+    --bg-surface: #fdfcfa;
+    --bg-elevated: #f5f2ec;
+    --text-primary: #171412;
+    --text-secondary: #433c36;
+    --border-subtle: #d6cec4;
+  }
+  html,
+  body {
+    background: var(--print-bg) !important;
+    color: var(--print-ink) !important;
+  }
+}

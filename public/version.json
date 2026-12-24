@@ -1,0 +1,10 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "minSupportedVersion": 1,
+  "releaseDate": "2026-12-25",
+  "title": "DealGuard v1.0.0",
+  "changelog": "Initial release: 12-rule contract red-flag scanner, inline Redline view, multi-currency usage rights pricer, and saved deals ledger.",
+  "apkUrl": "https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk",
+  "webNotes": "You are running the latest version of DealGuard."
+}
