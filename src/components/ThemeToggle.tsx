@@ -6,7 +6,7 @@ import { Moon, Sun } from "lucide-react";
 const THEME_KEY = "dealguard_theme";
 
 export function ThemeToggle() {
-  const [mode, setMode] = useState<"light" | "dark">("light");
+  const [mode, setMode] = useState<"light" | "dark">("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ export function ThemeToggle() {
       setMode(attr);
       return;
     }
-    setMode(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    setMode("dark");
   }, []);
 
   function toggleTheme() {

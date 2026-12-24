@@ -61,9 +61,12 @@ export function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-2.5">
-          <span className="text-xs text-[var(--text-muted)] mr-1 whitespace-nowrap">
-            100% browser-side
-          </span>
+          <a
+            href="/download.html"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] whitespace-nowrap"
+          >
+            Showcase &amp; APK
+          </a>
           <ThemeToggle />
           <Link
             href="/calculator"
@@ -111,6 +114,13 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <a
+                href="/download.html"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
+              >
+                Showcase &amp; Android APK
+              </a>
             </nav>
           </motion.div>
         )}

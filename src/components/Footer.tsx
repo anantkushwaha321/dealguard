@@ -22,15 +22,17 @@ export function Footer() {
             <Link href="/" className="hover:text-[var(--ink)]">Contract scanner</Link>
             <Link href="/calculator" className="hover:text-[var(--ink)]">Usage pricer</Link>
             <Link href="/deals" className="hover:text-[var(--ink)]">Saved deals</Link>
+            <a href="/download.html" className="hover:text-[var(--ink)]">Showcase &amp; APK</a>
           </div>
         </div>
 
         <div className="mt-8 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
           <strong className="font-medium text-[var(--ink)]">Disclaimer:</strong> {LEGAL_DISCLAIMER}
         </div>
-        <p className="mt-5 text-xs text-[var(--ink-muted)]">
-          Zero uploads. Contracts are analyzed locally inside your browser session.
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+          <span>Zero uploads. Contracts are analyzed locally inside your browser session.</span>
+          <span className="font-mono uppercase tracking-[0.16em] text-[var(--accent)]">Owner - Anant</span>
+        </div>
       </div>
     </footer>
   );

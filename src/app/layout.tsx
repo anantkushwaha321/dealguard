@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 };
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('dealguard_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.mode=t;}}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem('dealguard_theme');document.documentElement.dataset.mode=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.mode='dark';}})();`;
 
 export default function RootLayout({
   children,
@@ -44,6 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-mode="dark"
       suppressHydrationWarning
       className={`${newsreader.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
