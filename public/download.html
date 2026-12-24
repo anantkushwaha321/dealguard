@@ -647,6 +647,34 @@
       gap: 10px;
       margin-top: 18px;
     }
+    .demo-modal-card {
+      max-width: min(980px, 94vw);
+      padding: 20px;
+    }
+    .demo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020205;
+      border: 1px solid var(--border-mid);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .demo-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #020205;
+    }
+    .demo-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
 
     /* Custom Cursor (Desktop fine pointer only) */
     .cursor-dot, .cursor-ring {
@@ -732,6 +760,10 @@
       <span>Open Web App</span>
     </a>
     <div class="top-right">
+      <button class="pill-btn" id="top-demo-btn" type="button" data-hover>
+        <span>&#9654;</span>
+        <span>Demo</span>
+      </button>
       <a class="pill-btn solid" id="top-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download data-hover>
         <span>&darr;</span>
         <span id="top-apk-label">Download APK</span>
@@ -765,6 +797,10 @@
           <span>&darr;</span>
           <span id="cta-apk-label">Download Android APK (v1.0.0)</span>
         </a>
+        <button class="pill-btn" id="cta-demo-btn" type="button" data-hover>
+          <span>&#9654;</span>
+          <span>Watch Demo</span>
+        </button>
         <a class="action-link" href="/" data-hover>Launch Scanner &rarr;</a>
       </div>
       <div class="owner-credit" id="owner-credit">Owner - Anant</div>
@@ -834,6 +870,23 @@
       </div>
       <div class="modal-disclaimer">
         DealGuard provides automated clause detection and pricing guidance for informational purposes only. It is not legal advice. Always consult a qualified lawyer for complex or high-value agreements.
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Demo Theater Modal -->
+  <div class="modal-backdrop" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-heading">
+    <div class="modal-card demo-modal-card">
+      <div class="modal-top" style="margin-bottom: 12px;">
+        <h2 class="modal-title" id="demo-heading" style="font-size: 26px;">DealGuard &mdash; Live Demo</h2>
+        <button class="square-btn" id="close-demo" type="button" aria-label="Close demo video" data-hover>&times;</button>
+      </div>
+      <div class="demo-frame">
+        <video id="demo-video" src="/demo.mp4" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="demo-footer">
+        <span class="eyebrow-id" style="margin: 0;">WEB + ANDROID 7.0+ &middot; PRODUCT WALKTHROUGH</span>
+        <a class="pill-btn solid" id="demo-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download data-hover>&darr; Download APK</a>
       </div>
     </div>
   </div>
@@ -1245,7 +1298,10 @@
       window.addEventListener("keydown", function (e) {
         if (e.key === "ArrowRight" || e.key === "ArrowDown") renderSlide(current + 1);
         if (e.key === "ArrowLeft" || e.key === "ArrowUp") renderSlide(current - 1);
-        if (e.key === "Escape") modal.classList.remove("open");
+        if (e.key === "Escape") {
+          modal.classList.remove("open");
+          closeDemo();
+        }
       });
 
       /* ---------------- Buttons & Tour ---------------- */
@@ -1307,6 +1363,27 @@
       document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("open"); });
       modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
 
+      /* ---------------- Demo Video Theater Modal ---------------- */
+      var demoModal = document.getElementById("demo-modal");
+      var demoVideo = document.getElementById("demo-video");
+
+      function openDemo() {
+        stopTour();
+        demoModal.classList.add("open");
+        var playPromise = demoVideo.play();
+        if (playPromise && playPromise.catch) playPromise.catch(function () {});
+      }
+
+      function closeDemo() {
+        demoModal.classList.remove("open");
+        demoVideo.pause();
+      }
+
+      document.getElementById("top-demo-btn").addEventListener("click", openDemo);
+      document.getElementById("cta-demo-btn").addEventListener("click", openDemo);
+      document.getElementById("close-demo").addEventListener("click", closeDemo);
+      demoModal.addEventListener("click", function (e) { if (e.target === demoModal) closeDemo(); });
+
       document.getElementById("fullscreen-btn").addEventListener("click", function () {
         if (!document.fullscreenElement) {
           document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -1359,7 +1436,7 @@
             document.getElementById("modal-changelog").textContent = data.changelog;
           }
           if (data.apkUrl && /^https:\/\//.test(data.apkUrl)) {
-            ["top-apk-btn", "cta-apk-btn", "modal-apk-btn"].forEach(function (id) {
+            ["top-apk-btn", "cta-apk-btn", "modal-apk-btn", "demo-apk-btn"].forEach(function (id) {
               var el = document.getElementById(id);
               if (el) el.setAttribute("href", data.apkUrl);
             });
