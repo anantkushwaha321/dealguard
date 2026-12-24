@@ -465,6 +465,26 @@
       white-space: nowrap;
     }
     .dock-btn:hover { background: rgba(234, 231, 223, 0.12); }
+    .dock-btn:disabled {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+    .owner-credit {
+      margin-top: 14px;
+      font-family: var(--font-micro);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+      pointer-events: none;
+    }
+    .owner-credit.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .dock-btn.is-on {
       background: var(--ink);
       color: var(--bg);
@@ -727,6 +747,7 @@
         </a>
         <a class="action-link" href="/" data-hover>Launch Scanner &rarr;</a>
       </div>
+      <div class="owner-credit" id="owner-credit">Owner - Anant</div>
     </div>
   </main>
 
@@ -750,7 +771,7 @@
 
   <!-- Bottom Floating Capsule Dock -->
   <div class="bottom-wrap">
-    <div class="hint-line">DRAG ORBIT &middot; SCROLL CYCLE &middot; CLICK DOWNLOAD</div>
+    <div class="hint-line" id="hint-line">DRAG ORBIT &middot; SCROLL CYCLE &middot; CLICK DOWNLOAD</div>
     <nav class="archive-nav" aria-label="Archive navigation">
       <button class="dock-btn" id="prev-btn" type="button" aria-label="Previous" data-hover>&larr;</button>
       <a class="dock-btn" href="/" data-hover>EXPLORE</a>
@@ -876,9 +897,15 @@
       var elTagIndex = document.getElementById("tag-index");
       var elTopGroup = document.getElementById("editorial-top");
       var elBotGroup = document.getElementById("editorial-bottom");
+      var elPrevBtn = document.getElementById("prev-btn");
+      var elNextBtn = document.getElementById("next-btn");
+      var elOwnerCredit = document.getElementById("owner-credit");
+      var elHintLine = document.getElementById("hint-line");
 
       function renderSlide(idx, instant) {
-        current = (idx + slides.length) % slides.length;
+        var clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        if (!instant && clamped === current) return;
+        current = clamped;
         var s = slides[current];
         if (current === 0) s.line2 = versionName;
 
@@ -895,6 +922,24 @@
           elTagIndex.textContent = "N\u00B7" + (current + 1) + "/" + slides.length;
           elTagState.classList.add("glitch");
           setTimeout(function () { elTagState.classList.remove("glitch"); }, 220);
+
+          var isFirst = current === 0;
+          var isLast = current === slides.length - 1;
+          elPrevBtn.disabled = isFirst;
+          elNextBtn.disabled = isLast;
+          elOwnerCredit.classList.toggle("visible", isLast);
+          elHintLine.textContent = isLast
+            ? "END OF ARCHIVE \u00B7 OWNER - ANANT"
+            : "DRAG ORBIT \u00B7 SCROLL CYCLE \u00B7 CLICK DOWNLOAD";
+
+          if (isLast && tourTimer) {
+            clearInterval(tourTimer);
+            tourTimer = null;
+            var tBtn = document.getElementById("tour-btn");
+            tBtn.classList.remove("is-on");
+            tBtn.innerHTML = "&#9655; TOUR";
+          }
+
           morphTo(s.shape);
           elTopGroup.classList.remove("is-switching");
           elBotGroup.classList.remove("is-switching");
@@ -1206,6 +1251,7 @@
         } else {
           tourBtn.classList.add("is-on");
           tourBtn.innerHTML = "&#10074;&#10074; TOUR";
+          if (current === slides.length - 1) renderSlide(0);
           tourTimer = setInterval(function () { renderSlide(current + 1); }, 5200);
         }
       });
