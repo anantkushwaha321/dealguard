@@ -2,894 +2,1169 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DealGuard — Creator Contract Scanner &amp; Android App</title>
-  <meta name="description" content="Scan brand deal contracts for 12 red flags, view inline redlines, price usage rights, and download the free DealGuard Android 7.0+ app." />
-  <meta property="og:title" content="DealGuard — Creator Contract Scanner &amp; Android App" />
-  <meta property="og:description" content="Catch perpetual usage, unpaid exclusivity, and hidden payment traps in seconds. Use on web or download the Android 7.0+ APK." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DealGuard — An Interactive Contract Protection Archive</title>
+  <meta name="description" content="Explore DealGuard — the 12-rule creator contract red-flag scanner, inline redline desk, usage rights pricer, and Android 7.0+ app with global auto-updates." />
+  <meta property="og:title" content="DealGuard — Interactive Contract Scanner & Android App" />
+  <meta property="og:description" content="Spot perpetual usage, unpaid exclusivity, and hidden payment traps in seconds. Download the free Android 7.0+ APK or launch the web app." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#f7f3ec" id="theme-color-meta" />
+  <meta name="theme-color" content="#05050a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("dealguard-theme");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var mode = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-mode", mode);
-        var meta = document.getElementById("theme-color-meta");
-        if (meta) meta.setAttribute("content", mode === "dark" ? "#13110f" : "#f7f3ec");
-      } catch (e) {
-        document.documentElement.setAttribute("data-mode", "light");
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      color-scheme: light;
-      --bg-base: #f7f3ec;
-      --bg-surface: #fdfaf5;
-      --bg-elevated: #f1ebe0;
-      --border-subtle: rgba(23, 20, 18, 0.09);
-      --border-strong: rgba(23, 20, 18, 0.18);
-      --text-primary: #171412;
-      --text-secondary: #4e463f;
-      --text-muted: #6f655b;
-      --accent: #b93815;
-      --accent-hover: #972b0f;
-      --accent-soft: rgba(185, 56, 21, 0.08);
-      --accent-border: rgba(185, 56, 21, 0.28);
-      --accent-ink: #faf2ea;
-      --nav-bg: rgba(247, 243, 236, 0.86);
-      --rule-line: rgba(23, 20, 18, 0.038);
-      --good: #166534;
-      --good-soft: #eef8f1;
-      --good-border: rgba(22, 101, 52, 0.24);
-      --warn: #9a5204;
-      --warn-soft: rgba(154, 82, 4, 0.11);
-      --crit: #a12017;
-      --crit-soft: rgba(161, 32, 23, 0.11);
-      --shadow-sm: 0 1px 2px rgba(23, 20, 18, 0.05), 0 0 0 1px rgba(23, 20, 18, 0.03);
-      --shadow-md: 0 22px 48px -22px rgba(23, 20, 18, 0.16), 0 2px 6px rgba(23, 20, 18, 0.05);
-      --inner-hi: inset 0 1px 0 rgba(255, 250, 245, 0.72);
-      --font-serif: "Newsreader", Georgia, Cambria, serif;
-      --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    }
-
-    [data-mode="dark"] {
       color-scheme: dark;
-      --bg-base: #13110f;
-      --bg-surface: #1b1815;
-      --bg-elevated: #24201c;
-      --border-subtle: rgba(242, 236, 227, 0.09);
-      --border-strong: rgba(242, 236, 227, 0.19);
-      --text-primary: #f2ece3;
-      --text-secondary: #b9afa4;
-      --text-muted: #8e857b;
-      --accent: #ee704b;
-      --accent-hover: #f58867;
-      --accent-soft: rgba(238, 112, 75, 0.13);
-      --accent-border: rgba(238, 112, 75, 0.34);
-      --accent-ink: #13110f;
-      --nav-bg: rgba(19, 17, 15, 0.86);
-      --rule-line: rgba(242, 236, 227, 0.028);
-      --good: #57c583;
-      --good-soft: rgba(87, 197, 131, 0.11);
-      --good-border: rgba(87, 197, 131, 0.28);
-      --warn: #f2b45a;
-      --warn-soft: rgba(242, 180, 90, 0.16);
-      --crit: #f2756a;
-      --crit-soft: rgba(242, 117, 106, 0.18);
-      --shadow-sm: inset 0 1px 0 rgba(255, 250, 245, 0.045);
-      --shadow-md: inset 0 1px 0 rgba(255, 250, 245, 0.07), 0 24px 52px -24px rgba(0, 0, 0, 0.6);
-      --inner-hi: inset 0 1px 0 rgba(255, 250, 245, 0.06);
+      --bg: #05050a;
+      --bg-deep: #020202;
+      --surface-control: rgba(8, 8, 12, 0.82);
+      --surface-modal: rgba(11, 11, 18, 0.92);
+      --ink: #eae7df;
+      --ink-bright: #fafafa;
+      --ink-readable: #b8b5b0;
+      --ink-dim: rgba(234, 231, 223, 0.56);
+      --ink-faint: rgba(234, 231, 223, 0.28);
+      --accent: #d8cfbc;
+      --border-soft: rgba(234, 231, 223, 0.14);
+      --border-mid: rgba(234, 231, 223, 0.22);
+      --border-hi: rgba(234, 231, 223, 0.42);
+      --glitch-r: #ff4478;
+      --glitch-c: #4ad4ff;
+      --font-editorial: "Newsreader", "Times New Roman", Georgia, serif;
+      --font-condensed: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+      --font-micro: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+
+    html, body {
       margin: 0;
-      font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      background-image:
-        linear-gradient(to bottom, rgba(185, 56, 21, 0.035), transparent 360px),
-        repeating-linear-gradient(to bottom, transparent 0, transparent 47px, var(--rule-line) 47px, var(--rule-line) 48px);
-      color: var(--text-primary);
-      line-height: 1.55;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
+      user-select: none;
+    }
+
+    @media (pointer: fine) {
+      body, a, button { cursor: none; }
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
+    button { font-family: inherit; color: inherit; background: none; border: none; padding: 0; }
 
-    .container {
+    /* Atmospheric Layers */
+    .stage {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 58% at 52% 46%, rgba(168, 178, 201, 0.13), rgba(5, 5, 10, 0) 68%),
+        radial-gradient(ellipse 46% 36% at 50% 82%, rgba(212, 212, 212, 0.08), transparent 72%),
+        radial-gradient(circle at 20% 25%, rgba(255, 240, 210, 0.055), transparent 44%),
+        var(--bg-deep);
+      overflow: hidden;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        radial-gradient(rgba(215, 224, 235, 0.28) 1px, transparent 1px),
+        linear-gradient(to right, rgba(234, 231, 223, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(234, 231, 223, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px, 128px 128px, 128px 128px;
+      mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, black 22%, transparent 94%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, black 22%, transparent 94%);
+    }
+
+    .god-ray {
+      position: fixed;
+      top: -10vh;
+      left: 50%;
+      width: min(36vw, 480px);
+      height: 120vh;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        rgba(238, 243, 255, 0.09) 0%,
+        rgba(192, 208, 255, 0.03) 45%,
+        rgba(238, 243, 255, 0.08) 100%
+      );
+      filter: blur(42px);
+      pointer-events: none;
+    }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
+      height: 100%;
+      display: block;
+      touch-action: none;
     }
 
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 45%, rgba(2, 2, 5, 0.72) 100%);
     }
-    .header-inner {
-      height: 64px;
+
+    /* Center Reticle */
+    .center-reticle {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      mix-blend-mode: difference;
+      z-index: 6;
+      opacity: 0.72;
+      transition: transform 0.35s var(--ease-out), opacity 0.3s ease;
+    }
+    .reticle-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 250, 250, 0.42);
+      animation: reticlePulse 4.5s ease-in-out infinite;
+    }
+    .reticle-inner {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 250, 250, 0.28);
+    }
+    .reticle-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fafafa;
+      transform: translate(-50%, -50%);
+    }
+    .reticle-tick {
+      position: absolute;
+      background: rgba(250, 250, 250, 0.55);
+    }
+    .reticle-tick.n { width: 1px; height: 9px; left: 50%; top: -4px; transform: translateX(-50%); }
+    .reticle-tick.s { width: 1px; height: 9px; left: 50%; bottom: -4px; transform: translateX(-50%); }
+    .reticle-tick.w { height: 1px; width: 9px; top: 50%; left: -4px; transform: translateY(-50%); }
+    .reticle-tick.e { height: 1px; width: 9px; top: 50%; right: -4px; transform: translateY(-50%); }
+
+    @keyframes reticlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.07); opacity: 0.35; }
+    }
+
+    /* Top Chrome */
+    .top-bar {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      right: 24px;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      pointer-events: none;
     }
-    .brand {
+    .top-bar > * { pointer-events: auto; }
+
+    .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.015em;
+      gap: 9px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--surface-control);
+      border: 1px solid var(--border-mid);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-family: var(--font-micro);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out);
+      white-space: nowrap;
     }
-    .brand-mark {
-      width: 28px;
-      height: 28px;
+    .pill-btn:hover {
+      border-color: var(--border-hi);
+      background: rgba(234, 231, 223, 0.1);
+      transform: translateY(-1px);
+    }
+    .pill-btn.solid {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+    .pill-btn.solid:hover {
+      background: var(--ink-bright);
+      box-shadow: 0 0 28px rgba(234, 231, 223, 0.24);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .square-btn {
+      width: 40px;
+      height: 40px;
       border-radius: 7px;
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: var(--surface-control);
+      border: 1px solid var(--border-mid);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: grid;
       place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.24);
-      flex-shrink: 0;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .nav-links {
+    .square-btn:hover {
+      border-color: var(--border-hi);
+      background: rgba(234, 231, 223, 0.08);
+    }
+
+    /* Left Editorial Column */
+    .overlay-left {
+      position: fixed;
+      top: 11vh;
+      bottom: 10vh;
+      left: 2.6vw;
+      width: min(460px, 42vw);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .overlay-left a, .overlay-left button { pointer-events: auto; }
+
+    .eyebrow-id {
+      font-family: var(--font-micro);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-editorial);
+      font-size: clamp(44px, 6.2vw, 88px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 0.93;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+    .hero-title .dash {
+      display: inline-block;
+      width: 0.65em;
+      height: 2px;
+      background: var(--ink);
+      vertical-align: middle;
+      margin-right: 0.16em;
+      transform: translateY(-0.08em);
+    }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+    .keyword-pill {
+      font-family: var(--font-micro);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-readable);
+      padding: 5px 10px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(234, 231, 223, 0.03);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .keyword-pill:hover {
+      border-color: var(--border-hi);
+      color: var(--ink);
+    }
+
+    .prompt-card {
+      padding: 16px 18px;
+      border-left: 1px solid var(--border-hi);
+      background: rgba(10, 10, 16, 0.54);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 420px;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-micro);
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+    .prompt-text {
+      margin: 0;
+      font-family: var(--font-editorial);
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    .action-strip {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .action-link {
+      font-family: var(--font-condensed);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border-hi);
+      transition: text-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .action-link:hover {
+      border-color: var(--ink);
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
+      transform: translateX(2px);
+    }
+
+    .is-switching {
+      opacity: 0 !important;
+      transform: translateY(10px) !important;
+    }
+
+    /* Right Telemetry Tags */
+    .cyber-tags {
+      position: fixed;
+      right: 2.5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .cyber-tag {
+      position: relative;
+      font-family: var(--font-micro);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 9px;
+      border: 1px solid var(--border-soft);
+      color: var(--ink);
+      background: rgba(5, 5, 10, 0.45);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.2s ease, text-shadow 0.2s ease;
+    }
+    .cyber-tag.dim { font-weight: 500; color: var(--ink-dim); border-color: rgba(234, 231, 223, 0.09); }
+    .cyber-tag.active { border-color: var(--border-hi); background: rgba(234, 231, 223, 0.07); }
+    .cyber-tag.glitch {
+      text-shadow: -1.5px 0 var(--glitch-r), 1.5px 0 var(--glitch-c);
+    }
+
+    /* Bottom Dock */
+    .bottom-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .hint-line {
+      font-family: var(--font-micro);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.6);
+      border: 1px solid rgba(234, 231, 223, 0.09);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+    .archive-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--surface-control);
+      border: 1px solid var(--border-mid);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dock-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-micro);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .dock-btn:hover { background: rgba(234, 231, 223, 0.12); }
+    .dock-btn.is-on {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+    }
+    .dock-div {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 0 4px;
+    }
+
+    /* Bottom-left badge */
+    .corner-note {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 15;
+      font-family: var(--font-micro);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .nav-link {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 7px 12px;
-      border-radius: 8px;
-      transition: background 160ms ease, color 160ms ease;
-    }
-    .nav-link:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
-    }
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-    .icon-sun { display: none; }
-    [data-mode="dark"] .icon-sun { display: block; }
-    [data-mode="dark"] .icon-moon { display: none; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 46px;
-      padding: 0 22px;
-      border-radius: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      letter-spacing: -0.005em;
-      transition: transform 120ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-      white-space: nowrap;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid transparent;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 245, 0.2), 0 8px 22px -10px rgba(185, 56, 21, 0.45);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-    }
-    .btn-secondary:hover {
-      background: var(--bg-elevated);
-      transform: translateY(-1px);
-    }
-    .btn-sm {
-      min-height: 36px;
-      padding: 0 13px;
-      font-size: 13px;
-      border-radius: 8px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 68px 0 56px;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      margin-bottom: 20px;
-    }
-    .dot {
+    .live-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #57c583;
+      box-shadow: 0 0 10px rgba(87, 197, 131, 0.65);
     }
-    h1 {
-      margin: 0 0 18px;
-      font-family: var(--font-serif);
-      font-size: clamp(2.45rem, 5vw, 3.6rem);
-      line-height: 1.05;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-    }
-    h1 em {
+
+    /* Huge Watermark Wordmark */
+    .bg-wordmark {
+      position: fixed;
+      left: 2vw;
+      right: 2vw;
+      bottom: -0.06em;
+      z-index: 4;
+      pointer-events: none;
+      font-family: var(--font-editorial);
       font-style: italic;
-      color: var(--accent);
+      font-weight: 300;
+      font-size: clamp(72px, 18vw, 240px);
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      color: rgba(234, 231, 223, 0.045);
+      text-align: center;
+      white-space: nowrap;
     }
-    .lead {
-      margin: 0 0 28px;
-      font-size: 16.5px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      max-width: 510px;
+
+    /* Modal (Specs + Install Guide) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 2, 6, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
-    .cta-row {
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-modal);
+      border: 1px solid var(--border-mid);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.28s var(--ease-out);
+      user-select: text;
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-top {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
     }
-    .meta-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 16px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .meta-sep { opacity: 0.45; }
-
-    /* Archival Preview Sheet */
-    .sheet {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-    .sheet-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .score-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--crit-soft);
-      color: var(--crit);
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .sheet-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .clause {
-      padding: 12px 14px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-base);
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-    .mark-crit {
-      background: var(--crit-soft);
-      border-bottom: 2px solid var(--crit);
-      color: var(--text-primary);
-      padding: 1px 3px;
-      border-radius: 3px;
-    }
-    .mark-warn {
-      background: var(--warn-soft);
-      border-bottom: 2px solid var(--warn);
-      color: var(--text-primary);
-      padding: 1px 3px;
-      border-radius: 3px;
-    }
-    .flag-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      vertical-align: super;
-      color: var(--accent);
-      margin-left: 2px;
-    }
-    .sheet-footer {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .mini-stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-    .mini-stat-val {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-    }
-
-    /* Sections */
-    section {
-      padding: 56px 0;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 8px;
-      letter-spacing: 0.02em;
-    }
-    h2 {
-      margin: 0 0 12px;
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
-      font-weight: 500;
-      line-height: 1.12;
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 32px;
+      font-weight: 300;
       letter-spacing: -0.02em;
     }
-    .section-sub {
-      margin: 0 0 32px;
-      color: var(--text-secondary);
-      font-size: 15.5px;
-      max-width: 600px;
-    }
-
-    /* Capabilities Grid */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 13px;
-      padding: 24px;
-      box-shadow: var(--shadow-sm), var(--inner-hi);
-      transition: border-color 180ms ease, transform 180ms ease;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-    .card-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-    }
-    .card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Android Download Band */
-    .android-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .release-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm), var(--inner-hi);
-    }
-    .release-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .badge-good {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      background: var(--good-soft);
-      border: 1px solid var(--good-border);
-      color: var(--good);
-    }
-    .release-notes {
-      margin: 0 0 20px;
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-    .spec-grid {
+    .modal-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin: 18px 0;
     }
-    .spec-item {
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
+    .m-card {
+      padding: 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: rgba(234, 231, 223, 0.025);
     }
-    .spec-k {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
+    .m-k {
+      font-family: var(--font-micro);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 5px;
     }
-    .spec-v {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-primary);
-    }
-
-    .steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .step {
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 16px;
-      border-radius: 12px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-    }
-    .step-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      display: grid;
-      place-items: center;
-    }
-    .step h4 {
-      margin: 0 0 3px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .step p {
-      margin: 0;
+    .m-v {
       font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.5;
+      color: var(--ink);
+      line-height: 1.45;
     }
-
-    /* Footer */
-    .cta-banner {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 36px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: var(--shadow-sm), var(--inner-hi);
-    }
-    .cta-banner h2 { margin-bottom: 6px; font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
-    .cta-banner p { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 28px 0 40px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
-    .disclaimer {
+    .modal-disclaimer {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-soft);
       font-size: 12px;
       line-height: 1.55;
-      color: var(--text-muted);
+      color: var(--ink-dim);
+    }
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
 
-    /* Mobile */
-    @media (max-width: 860px) {
-      .hero { padding: 44px 0 40px; }
-      .hero-grid,
-      .android-grid,
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-      .hide-sm { display: none; }
-      .cta-banner { padding: 26px 20px; }
+    /* Custom Cursor (Desktop fine pointer only) */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 99;
+      mix-blend-mode: difference;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
     }
-    @media (max-width: 480px) {
-      .btn { width: 100%; }
-      .nav-links .btn { width: auto; }
-      .sheet-footer { grid-template-columns: 1fr 1fr; }
+    @media (pointer: fine) {
+      .cursor-dot, .cursor-ring { display: block; }
+    }
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #fafafa;
+    }
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(250, 250, 250, 0.72);
+      transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), opacity 0.2s ease;
+    }
+    body.is-hover .cursor-ring { width: 58px; height: 58px; }
+    body.is-drag .cursor-ring { width: 20px; height: 20px; }
+
+    /* Responsive Mobile */
+    @media (max-width: 860px) {
+      .cyber-tags, .corner-note, .hint-line, .center-reticle { display: none; }
+      .top-bar { top: 14px; left: 14px; right: 14px; }
+      .pill-btn { height: 36px; padding: 0 12px; font-size: 9.5px; letter-spacing: 0.1em; }
+      .square-btn { width: 36px; height: 36px; }
+      .overlay-left {
+        top: auto;
+        bottom: 84px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        justify-content: flex-end;
+      }
+      .hero-title { font-size: clamp(38px, 10.5vw, 56px); margin-bottom: 12px; }
+      .keyword-row { margin-bottom: 12px; gap: 5px; }
+      .keyword-pill { font-size: 8.5px; padding: 4px 8px; }
+      .prompt-card { max-width: none; padding: 12px 14px; }
+      .prompt-text { font-size: 14px; }
+      .bottom-wrap { bottom: 14px; }
+      .dock-btn { padding: 0 10px; font-size: 9.5px; }
+      .modal-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; scroll-behavior: auto !important; }
+      .reticle-ring { animation: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-        </span>
-        <span>DealGuard</span>
+  <div class="stage" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="god-ray" aria-hidden="true"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="bg-wordmark" aria-hidden="true">DealGuard</div>
+
+  <div class="center-reticle" aria-hidden="true">
+    <div class="reticle-ring"></div>
+    <div class="reticle-inner"></div>
+    <div class="reticle-dot"></div>
+    <span class="reticle-tick n"></span>
+    <span class="reticle-tick s"></span>
+    <span class="reticle-tick w"></span>
+    <span class="reticle-tick e"></span>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <a class="pill-btn" href="/" data-hover>
+      <span>&larr;</span>
+      <span>Open Web App</span>
+    </a>
+    <div class="top-right">
+      <a class="pill-btn solid" id="top-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download data-hover>
+        <span>&darr;</span>
+        <span id="top-apk-label">Download APK</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a class="nav-link hide-sm" href="#features">Features</a>
-        <a class="nav-link hide-sm" href="#android">Android App</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
-        <a class="btn btn-secondary btn-sm" href="/">Open Web App</a>
-      </nav>
+      <button class="square-btn" id="fullscreen-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen" data-hover>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero" style="border-top: none;">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span id="hero-version">v1.0.0 &middot; Android 7.0+ &amp; Web</span>
-          </div>
-          <h1>Know what you&rsquo;re signing <em>before</em> you say yes.</h1>
-          <p class="lead">
-            DealGuard scans creator &amp; UGC brand deal contracts for 12 hidden traps&mdash;perpetual usage, unpaid exclusivity, late Net-90 terms&mdash;and helps you price your work fairly. 100% private in your browser or Android phone.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" id="hero-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span id="hero-apk-label">Download Android APK</span>
-            </a>
-            <a class="btn btn-secondary" href="/">Open Web App &rarr;</a>
-          </div>
-          <div class="meta-strip">
-            <span>3.3 MB APK</span>
-            <span class="meta-sep">&bull;</span>
-            <span>Android 7.0+</span>
-            <span class="meta-sep">&bull;</span>
-            <span>Free &amp; No Login</span>
-            <span class="meta-sep">&bull;</span>
-            <span>Auto-Updates</span>
-          </div>
+  <!-- Left Editorial Column -->
+  <main class="overlay-left">
+    <div id="editorial-top">
+      <div class="eyebrow-id" id="slide-id">DG-ARCHIVE &middot; 00001</div>
+      <h1 class="hero-title" id="slide-title">DealGuard<br/><span class="dash"></span><span id="title-sub">v1.0.0</span></h1>
+      <div class="keyword-row" id="slide-pills"></div>
+    </div>
+
+    <div id="editorial-bottom">
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span id="card-label">CONTRACT PROTECTION</span>
+          <span id="card-counter">01 / 05</span>
         </div>
-
-        <aside class="sheet" aria-label="Sample contract redline illustration">
-          <div class="sheet-bar">
-            <span>CLAUSE AUDIT &middot; ILLUSTRATION</span>
-            <span class="score-pill">Risk 42 / 100</span>
-          </div>
-          <div class="sheet-body">
-            <div class="clause">
-              &ldquo;Brand receives a <span class="mark-crit">worldwide, irrevocable, perpetual license</span><span class="flag-tag">DG-01</span> to run deliverables as paid ads and whitelisted posts across all channels without additional compensation.&rdquo;
-            </div>
-            <div class="clause">
-              &ldquo;Creator agrees <span class="mark-warn">not to promote any competing product for 12 months</span><span class="flag-tag">DG-04</span> after publication. Invoices are payable Net-90 after campaign completion.&rdquo;
-            </div>
-            <div class="sheet-footer">
-              <div>
-                <div class="mini-stat-label">Flags Caught</div>
-                <div class="mini-stat-val">12 Rules</div>
-              </div>
-              <div>
-                <div class="mini-stat-label">Data Privacy</div>
-                <div class="mini-stat-val">On-Device</div>
-              </div>
-              <div>
-                <div class="mini-stat-label">Export</div>
-                <div class="mini-stat-val">Print / PDF</div>
-              </div>
-            </div>
-          </div>
-        </aside>
+        <p class="prompt-text" id="card-text"></p>
       </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="section-kicker">01 &mdash; CAPABILITIES</div>
-        <h2>Built for creators, UGC editors, and managers.</h2>
-        <p class="section-sub">
-          Everything runs locally with zero sign-up, zero uploaded PDFs, and zero subscription walls. Paste a contract, see the redlines, copy your counter-offer, and close cleaner deals.
-        </p>
-
-        <div class="features-grid">
-          <article class="card">
-            <div class="card-num">01 / SCANNER</div>
-            <h3>12-Rule Red-Flag Audit</h3>
-            <p>Flags perpetual usage rights, paid ad whitelisting, unpaid exclusivity, unlimited revisions, late payment terms, and broad kill-fee clauses in seconds.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">02 / REDLINE</div>
-            <h3>Inline Markup &amp; Jump Links</h3>
-            <p>Highlights risky phrases directly inside the contract text with clickable rule tags and ready-to-send negotiation language for polite brand replies.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">03 / PRICER</div>
-            <h3>Multi-Currency Usage Pricer</h3>
-            <p>Calculate fair add-on fees for paid usage, whitelisting, exclusivity windows, and rush turnarounds across INR, USD, EUR, and GBP with a clear value-gap bar.</p>
-          </article>
-          <article class="card">
-            <div class="card-num">04 / LEDGER</div>
-            <h3>Saved Deals &amp; Print Scorecards</h3>
-            <p>Track scanned brand deals privately inside your device&rsquo;s storage and print or save clean PDF risk scorecards whenever you need a quick recap.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="android">
-      <div class="container">
-        <div class="section-kicker">02 &mdash; ANDROID APP</div>
-        <h2>Install once. Always stay updated.</h2>
-        <p class="section-sub">
-          Lightweight native Android wrapper compatible with Android 7.0 Nougat and newer phones. Every UI and rule update rolls out live&mdash;plus automatic in-app alerts for new APK releases.
-        </p>
-
-        <div class="android-grid">
-          <div class="release-box">
-            <div class="release-top">
-              <strong style="font-size: 16px;" id="release-title">DealGuard v1.0.0</strong>
-              <span class="badge-good" id="release-date-badge">Latest Release</span>
-            </div>
-            <p class="release-notes" id="release-changelog">
-              Initial release: 12-rule contract red-flag scanner, inline Redline view, multi-currency usage rights pricer, and saved deals ledger.
-            </p>
-            <div class="spec-grid">
-              <div class="spec-item">
-                <div class="spec-k">Compatibility</div>
-                <div class="spec-v">Android 7.0+ (API 24)</div>
-              </div>
-              <div class="spec-item">
-                <div class="spec-k">Download Size</div>
-                <div class="spec-v">~3.3 MB</div>
-              </div>
-              <div class="spec-item">
-                <div class="spec-k">Theme &amp; Loading</div>
-                <div class="spec-v">Light / Dark Shimmer</div>
-              </div>
-              <div class="spec-item">
-                <div class="spec-k">Global Updates</div>
-                <div class="spec-v">Auto-Check on Open</div>
-              </div>
-            </div>
-            <a class="btn btn-primary" id="band-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download style="width: 100%;">
-              Download dealguard.apk
-            </a>
-          </div>
-
-          <div class="steps-list">
-            <div class="step">
-              <div class="step-num">1</div>
-              <div>
-                <h4>Download the APK</h4>
-                <p>Tap <strong>Download Android APK</strong> above to save <code>dealguard.apk</code> directly from our official GitHub Releases page.</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-num">2</div>
-              <div>
-                <h4>Allow &amp; Install</h4>
-                <p>Open the downloaded file. If Android asks, enable <em>Install unknown apps</em> for your browser, then tap <strong>Install</strong>.</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="step-num">3</div>
-              <div>
-                <h4>Stay Automatically Updated</h4>
-                <p>Web improvements appear instantly when you open the app. Whenever a new APK ships, you&rsquo;ll see an <strong>Update Available</strong> dialog automatically.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2>Ready to audit your next brand deal?</h2>
-            <p>Use it right now on the web, or keep DealGuard on your Android home screen.</p>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a class="btn btn-primary" id="footer-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download>Download APK</a>
-            <a class="btn btn-secondary" href="/">Open Web App</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span>&copy; 2026 DealGuard &mdash; Built for independent creators.</span>
-        <div class="footer-links">
-          <a href="/">Web App</a>
-          <a href="/calculator">Rate Calculator</a>
-          <a href="/deals">Saved Deals</a>
-          <a href="https://github.com/anantkushwaha321/dealguard" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/anantkushwaha321/dealguard/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
-        </div>
-      </div>
-      <div class="disclaimer">
-        Disclaimer: DealGuard provides automated clause detection and negotiation guidance for informational purposes only. It is not legal advice and does not create an attorney&ndash;client relationship. Always consult a qualified lawyer for complex or high-value agreements.
+      <div class="action-strip">
+        <a class="pill-btn solid" id="cta-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download data-hover>
+          <span>&darr;</span>
+          <span id="cta-apk-label">Download Android APK (v1.0.0)</span>
+        </a>
+        <a class="action-link" href="/" data-hover>Launch Scanner &rarr;</a>
       </div>
     </div>
-  </footer>
+  </main>
+
+  <!-- Right Telemetry Tags -->
+  <aside class="cyber-tags" aria-label="Live telemetry">
+    <span class="cyber-tag active">DEALGUARD</span>
+    <span class="cyber-tag" id="tag-state">ONLINE</span>
+    <span class="cyber-tag dim">RULES&middot;12</span>
+    <span class="cyber-tag dim">APK&middot;3.3M</span>
+    <span class="cyber-tag active" id="tag-ver">v1.0.0</span>
+    <span class="cyber-tag dim" id="tag-index">N&middot;1/5</span>
+    <span class="cyber-tag">API&middot;24+</span>
+    <span class="cyber-tag dim">ON-DEVICE</span>
+  </aside>
+
+  <!-- Bottom-left Live Status -->
+  <div class="corner-note">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span id="live-status">ANDROID 7.0+ &middot; AUTO-UPDATE LIVE</span>
+  </div>
+
+  <!-- Bottom Floating Capsule Dock -->
+  <div class="bottom-wrap">
+    <div class="hint-line">DRAG ORBIT &middot; SCROLL CYCLE &middot; CLICK DOWNLOAD</div>
+    <nav class="archive-nav" aria-label="Archive navigation">
+      <button class="dock-btn" id="prev-btn" type="button" aria-label="Previous" data-hover>&larr;</button>
+      <a class="dock-btn" href="/" data-hover>EXPLORE</a>
+      <button class="dock-btn" id="next-btn" type="button" aria-label="Next" data-hover>&rarr;</button>
+      <span class="dock-div" aria-hidden="true"></span>
+      <button class="dock-btn" id="tour-btn" type="button" data-hover>&#9655; TOUR</button>
+      <button class="dock-btn" id="help-btn" type="button" aria-label="Install guide and specs" data-hover>?</button>
+    </nav>
+  </div>
+
+  <!-- Specs & Install Modal -->
+  <div class="modal-backdrop" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 class="modal-title" id="modal-heading">Install DealGuard</h2>
+        <button class="square-btn" id="close-modal" type="button" aria-label="Close" data-hover>&times;</button>
+      </div>
+      <div class="eyebrow-id" id="modal-release-meta" style="margin-bottom: 10px;">RELEASE v1.0.0 &middot; ANDROID 7.0+ (API 24)</div>
+      <p style="margin: 0; font-size: 14px; color: var(--ink-readable); line-height: 1.6;" id="modal-changelog">
+        Initial release: 12-rule contract red-flag scanner, inline Redline view, multi-currency usage rights pricer, and saved deals ledger.
+      </p>
+      <div class="modal-grid">
+        <div class="m-card">
+          <div class="m-k">01 &middot; Download</div>
+          <div class="m-v">Tap Download APK to save <code>dealguard.apk</code> (~3.3 MB) from GitHub Releases.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-k">02 &middot; Install</div>
+          <div class="m-v">Open the APK, allow installs from your browser once, and tap Install.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-k">03 &middot; Auto-Update</div>
+          <div class="m-v">Web updates apply live on open; new APK releases trigger an Update Available popup.</div>
+        </div>
+        <div class="m-card">
+          <div class="m-k">04 &middot; Controls</div>
+          <div class="m-v">Drag to orbit particles, scroll or use arrow keys to switch chapters, Tour auto-plays.</div>
+        </div>
+      </div>
+      <div class="modal-links">
+        <a class="pill-btn solid" id="modal-apk-btn" href="https://github.com/anantkushwaha321/dealguard/releases/latest/download/dealguard.apk" download data-hover>&darr; Download dealguard.apk</a>
+        <a class="pill-btn" href="https://github.com/anantkushwaha321/dealguard" target="_blank" rel="noopener noreferrer" data-hover>GitHub Repo</a>
+        <a class="pill-btn" href="/calculator" data-hover>Rate Pricer</a>
+        <a class="pill-btn" href="/deals" data-hover>Saved Deals</a>
+      </div>
+      <div class="modal-disclaimer">
+        DealGuard provides automated clause detection and pricing guidance for informational purposes only. It is not legal advice. Always consult a qualified lawyer for complex or high-value agreements.
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <script>
     (function () {
-      var toggle = document.getElementById("theme-toggle");
-      var meta = document.getElementById("theme-color-meta");
-      if (toggle) {
-        toggle.addEventListener("click", function () {
-          var current = document.documentElement.getAttribute("data-mode") === "dark" ? "dark" : "light";
-          var next = current === "dark" ? "light" : "dark";
-          document.documentElement.setAttribute("data-mode", next);
-          if (meta) meta.setAttribute("content", next === "dark" ? "#13110f" : "#f7f3ec");
-          try { localStorage.setItem("dealguard-theme", next); } catch (e) {}
-        });
+      /* ---------------- Slide Data (100% DealGuard) ---------------- */
+      var slides = [
+        {
+          id: "DG-ARCHIVE \u00B7 00001",
+          line1: "DealGuard",
+          line2: "v1.0.0",
+          state: "PROTECTED",
+          label: "CONTRACT PROTECTION",
+          pills: ["CREATORS", "UGC", "12 RULES", "WEB + ANDROID", "FREE", "NO LOGIN"],
+          text: "Know what you\u2019re signing before you say yes. Audit brand deal contracts in seconds and carry the full scanner in your Android 7.0+ pocket.",
+          shape: "shield"
+        },
+        {
+          id: "DG-REDLINE \u00B7 00002",
+          line1: "Redline",
+          line2: "12 Rules",
+          state: "SCANNING",
+          label: "RISK DETECTION",
+          pills: ["PERPETUAL USAGE", "EXCLUSIVITY", "WHITELISTING", "NET-90", "KILL FEE"],
+          text: "Highlights risky clauses directly inside the agreement with clickable DG-01 through DG-12 jump links and polite counter-offer replies.",
+          shape: "document"
+        },
+        {
+          id: "DG-PRICER \u00B7 00003",
+          line1: "Pricer",
+          line2: "Fair Value",
+          state: "CALCULATING",
+          label: "USAGE RIGHTS",
+          pills: ["INR", "USD", "EUR", "GBP", "AD RIGHTS", "VALUE GAP"],
+          text: "Price paid usage, whitelisting, exclusivity windows, and rush turnarounds across four currencies with an instant value-gap breakdown.",
+          shape: "bars"
+        },
+        {
+          id: "DG-LEDGER \u00B7 00004",
+          line1: "Vault",
+          line2: "On-Device",
+          state: "PRIVATE",
+          label: "ZERO UPLOAD",
+          pills: ["LOCAL STORAGE", "PRINT / PDF", "SCORECARD", "OFFLINE SAFE"],
+          text: "No cloud PDFs, no accounts, no tracking. Every scanned brand deal stays privately on your device with crisp print-ready risk scorecards.",
+          shape: "layers"
+        },
+        {
+          id: "DG-MOBILE \u00B7 00005",
+          line1: "Android",
+          line2: "API 24+",
+          state: "AUTO-UPDATE",
+          label: "GLOBAL DELIVERY",
+          pills: ["ANDROID 7.0+", "3.3 MB APK", "SHIMMER LOADER", "LIVE SYNC"],
+          text: "Install once on any Android 7+ phone. UI changes ship live via Vercel, and every new APK release triggers an automatic global update prompt.",
+          shape: "phone"
+        }
+      ];
+
+      var current = 0;
+      var tourTimer = null;
+      var versionName = "v1.0.0";
+
+      var elId = document.getElementById("slide-id");
+      var elTitle = document.getElementById("slide-title");
+      var elPills = document.getElementById("slide-pills");
+      var elCardLabel = document.getElementById("card-label");
+      var elCardCounter = document.getElementById("card-counter");
+      var elCardText = document.getElementById("card-text");
+      var elTagState = document.getElementById("tag-state");
+      var elTagIndex = document.getElementById("tag-index");
+      var elTopGroup = document.getElementById("editorial-top");
+      var elBotGroup = document.getElementById("editorial-bottom");
+
+      function renderSlide(idx, instant) {
+        current = (idx + slides.length) % slides.length;
+        var s = slides[current];
+        if (current === 0) s.line2 = versionName;
+
+        function apply() {
+          elId.textContent = s.id;
+          elTitle.innerHTML = s.line1 + '<br/><span class="dash"></span>' + s.line2;
+          elPills.innerHTML = s.pills.map(function (p) {
+            return '<span class="keyword-pill">' + p + '</span>';
+          }).join("");
+          elCardLabel.textContent = s.label;
+          elCardCounter.textContent = "0" + (current + 1) + " / 0" + slides.length;
+          elCardText.textContent = s.text;
+          elTagState.textContent = s.state;
+          elTagIndex.textContent = "N\u00B7" + (current + 1) + "/" + slides.length;
+          elTagState.classList.add("glitch");
+          setTimeout(function () { elTagState.classList.remove("glitch"); }, 220);
+          morphTo(s.shape);
+          elTopGroup.classList.remove("is-switching");
+          elBotGroup.classList.remove("is-switching");
+        }
+
+        if (instant) {
+          apply();
+        } else {
+          elTopGroup.classList.add("is-switching");
+          elBotGroup.classList.add("is-switching");
+          setTimeout(apply, 190);
+        }
       }
+
+      /* ---------------- Interactive 3D Particle Sculpture ---------------- */
+      var canvas = document.getElementById("particle-canvas");
+      var ctx = canvas.getContext("2d");
+      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var COUNT = 1150;
+      var particles = [];
+      var targets = [];
+      var rotY = 0.25, rotX = -0.1, targetRotY = 0.25, targetRotX = -0.1;
+      var dragging = false, lastX = 0, lastY = 0;
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function shapePoint(type, i) {
+        var t = (i / COUNT) * Math.PI * 2;
+        var u = Math.sin(i * 12.9898) * 43758.5453;
+        var r1 = u - Math.floor(u);
+        var v = Math.sin(i * 78.233 + 1.3) * 43758.5453;
+        var r2 = v - Math.floor(v);
+        var w = Math.sin(i * 39.425 + 4.1) * 43758.5453;
+        var r3 = w - Math.floor(w);
+
+        if (type === "shield") {
+          // 3D crest shield + inner checkmark
+          if (i < COUNT * 0.14) {
+            var k = i / (COUNT * 0.14);
+            var x = k < 0.38 ? -0.34 + k * 0.55 : -0.13 + (k - 0.38) * 0.82;
+            var y = k < 0.38 ? 0.02 + k * 0.52 : 0.22 - (k - 0.38) * 0.84;
+            return { x: x * 1.15, y: y * 1.15 - 0.06, z: (r3 - 0.5) * 0.16 };
+          }
+          var a = (r1 * 2 - 1);
+          var yy = r2 * 2.0 - 1.0;
+          var width = yy < 0 ? 0.88 - Math.pow(yy, 2) * 0.12 : Math.max(0.04, 0.88 * (1 - Math.pow(yy, 1.35)));
+          var shell = r3 > 0.35 ? 1 : (r3 / 0.35);
+          var xx = a * width * (r3 > 0.35 ? 1 : 0.92);
+          var zz = (r3 > 0.5 ? 1 : -1) * Math.sqrt(Math.max(0, 1 - Math.min(1, xx * xx))) * 0.28 * shell;
+          return { x: xx, y: yy * 1.08, z: zz };
+        }
+        if (type === "document") {
+          // Curved floating contract sheet with lines
+          if (i < COUNT * 0.24) {
+            var row = i % 7;
+            var lx = (r1 - 0.5) * 1.06;
+            var ly = -0.68 + row * 0.22;
+            return { x: lx, y: ly, z: 0.1 + Math.sin(ly * 1.8) * 0.12 };
+          }
+          var px = (r1 - 0.5) * 1.38;
+          var py = (r2 - 0.5) * 1.86;
+          return { x: px, y: py, z: Math.sin(px * 1.4) * 0.18 + Math.cos(py * 1.1) * 0.12 + (r3 - 0.5) * 0.04 };
+        }
+        if (type === "bars") {
+          // 5 ascending value bars
+          var col = i % 5;
+          var heights = [0.65, 1.0, 1.35, 1.72, 2.05];
+          var h = heights[col];
+          var bx = (col - 2) * 0.39 + (r1 - 0.5) * 0.22;
+          var by = 0.95 - r2 * h;
+          var bz = (r3 - 0.5) * 0.26;
+          return { x: bx, y: by, z: bz };
+        }
+        if (type === "layers") {
+          // 3 isometric ledger planes
+          var layer = i % 3;
+          var sx = (r1 - 0.5) * 1.65;
+          var sz = (r2 - 0.5) * 1.25;
+          var sy = (layer - 1) * 0.55 + (r3 - 0.5) * 0.05;
+          return { x: sx, y: sy, z: sz };
+        }
+        // phone
+        var isScreen = r3 > 0.28;
+        var fx = (r1 - 0.5) * (isScreen ? 0.92 : 1.08);
+        var fy = (r2 - 0.5) * (isScreen ? 1.82 : 2.02);
+        var fz = isScreen ? 0.1 : (r3 > 0.14 ? 0.14 : -0.14);
+        return { x: fx, y: fy, z: fz };
+      }
+
+      for (var i = 0; i < COUNT; i++) {
+        var sp = shapePoint("shield", i);
+        particles.push({
+          x: (Math.random() - 0.5) * 6,
+          y: (Math.random() - 0.5) * 4,
+          z: (Math.random() - 0.5) * 4,
+          s: 0.7 + Math.random() * 1.45,
+          a: 0.28 + Math.random() * 0.65,
+          tw: Math.random() * Math.PI * 2
+        });
+        targets.push(sp);
+      }
+
+      function morphTo(type) {
+        for (var i = 0; i < COUNT; i++) {
+          targets[i] = shapePoint(type, i);
+        }
+      }
+
+      function draw(now) {
+        ctx.clearRect(0, 0, W, H);
+        if (!dragging) targetRotY += 0.0028;
+        rotY += (targetRotY - rotY) * 0.06;
+        rotX += (targetRotX - rotX) * 0.06;
+
+        var cx = W > 860 ? W * 0.58 : W * 0.5;
+        var cy = W > 860 ? H * 0.49 : H * 0.3;
+        var scale = Math.min(W, H) * (W > 860 ? 0.25 : 0.21);
+        var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+        var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+        for (var i = 0; i < COUNT; i++) {
+          var p = particles[i];
+          var tg = targets[i];
+          p.x += (tg.x - p.x) * 0.055;
+          p.y += (tg.y - p.y) * 0.055;
+          p.z += (tg.z - p.z) * 0.055;
+
+          var x1 = p.x * cosY - p.z * sinY;
+          var z1 = p.z * cosY + p.x * sinY;
+          var y1 = p.y * cosX - z1 * sinX;
+          var z2 = z1 * cosX + p.y * sinX;
+
+          var depth = 3.6 / (3.6 + z2);
+          var sx = cx + x1 * scale * depth;
+          var sy = cy + y1 * scale * depth;
+          var twinkle = 0.78 + 0.22 * Math.sin(now * 0.002 + p.tw);
+          var alpha = Math.min(1, Math.max(0.08, p.a * depth * twinkle));
+
+          ctx.fillStyle = z2 < -0.15
+            ? "rgba(238, 243, 255, " + alpha.toFixed(3) + ")"
+            : "rgba(216, 207, 188, " + (alpha * 0.78).toFixed(3) + ")";
+          var sz = Math.max(0.8, p.s * depth * 1.15);
+          ctx.fillRect(sx, sy, sz, sz);
+        }
+
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+
+      /* ---------------- Orbit Drag + Scroll + Keyboard ---------------- */
+      canvas.addEventListener("pointerdown", function (e) {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        document.body.classList.add("is-drag");
+      });
+      window.addEventListener("pointermove", function (e) {
+        if (dragging) {
+          targetRotY += (e.clientX - lastX) * 0.0075;
+          targetRotX = Math.max(-0.65, Math.min(0.65, targetRotX + (e.clientY - lastY) * 0.005));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+      });
+      window.addEventListener("pointerup", function () {
+        dragging = false;
+        document.body.classList.remove("is-drag");
+      });
+
+      var wheelLock = 0;
+      window.addEventListener("wheel", function (e) {
+        if (document.getElementById("help-modal").classList.contains("open")) return;
+        var t = Date.now();
+        if (t - wheelLock < 550) return;
+        if (Math.abs(e.deltaY) > 18) {
+          wheelLock = t;
+          renderSlide(current + (e.deltaY > 0 ? 1 : -1));
+        }
+      }, { passive: true });
+
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") renderSlide(current + 1);
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") renderSlide(current - 1);
+        if (e.key === "Escape") modal.classList.remove("open");
+      });
+
+      /* ---------------- Buttons & Tour ---------------- */
+      document.getElementById("prev-btn").addEventListener("click", function () { renderSlide(current - 1); });
+      document.getElementById("next-btn").addEventListener("click", function () { renderSlide(current + 1); });
+
+      var tourBtn = document.getElementById("tour-btn");
+      tourBtn.addEventListener("click", function () {
+        if (tourTimer) {
+          clearInterval(tourTimer);
+          tourTimer = null;
+          tourBtn.classList.remove("is-on");
+          tourBtn.innerHTML = "&#9655; TOUR";
+        } else {
+          tourBtn.classList.add("is-on");
+          tourBtn.innerHTML = "&#10074;&#10074; TOUR";
+          tourTimer = setInterval(function () { renderSlide(current + 1); }, 5200);
+        }
+      });
+
+      var modal = document.getElementById("help-modal");
+      document.getElementById("help-btn").addEventListener("click", function () { modal.classList.add("open"); });
+      document.getElementById("close-modal").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+
+      document.getElementById("fullscreen-btn").addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      });
+
+      /* ---------------- Custom Lagging Cursor ---------------- */
+      var dot = document.getElementById("cursor-dot");
+      var ring = document.getElementById("cursor-ring");
+      var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+      window.addEventListener("pointermove", function (e) {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+      });
+      function tickCursor() {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(tickCursor);
+      }
+      if (window.matchMedia("(pointer: fine)").matches) tickCursor();
+
+      document.querySelectorAll("[data-hover]").forEach(function (el) {
+        el.addEventListener("pointerenter", function () { document.body.classList.add("is-hover"); });
+        el.addEventListener("pointerleave", function () { document.body.classList.remove("is-hover"); });
+      });
+
+      /* ---------------- Live /version.json Sync ---------------- */
+      renderSlide(0, true);
 
       fetch("/version.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data) return;
-          var ver = data.versionName ? "v" + data.versionName : "v1.0.0";
-          var heroVer = document.getElementById("hero-version");
-          var heroLabel = document.getElementById("hero-apk-label");
-          var relTitle = document.getElementById("release-title");
-          var relDate = document.getElementById("release-date-badge");
-          var relLog = document.getElementById("release-changelog");
-
-          if (heroVer) heroVer.textContent = ver + " \u00B7 Android 7.0+ & Web";
-          if (heroLabel) heroLabel.textContent = "Download Android APK (" + ver + ")";
-          if (relTitle && data.title) relTitle.textContent = data.title;
-          if (relDate && data.releaseDate) relDate.textContent = "Released " + data.releaseDate;
-          if (relLog && data.changelog) relLog.textContent = data.changelog;
-
+          if (data.versionName) {
+            versionName = "v" + data.versionName;
+            document.getElementById("tag-ver").textContent = versionName;
+            document.getElementById("top-apk-label").textContent = "APK " + versionName;
+            document.getElementById("cta-apk-label").textContent = "Download Android APK (" + versionName + ")";
+            document.getElementById("modal-release-meta").textContent =
+              "RELEASE " + versionName + (data.releaseDate ? " \u00B7 " + data.releaseDate : "") + " \u00B7 ANDROID 7.0+ (API 24)";
+            if (current === 0) renderSlide(0, true);
+          }
+          if (data.changelog) {
+            document.getElementById("modal-changelog").textContent = data.changelog;
+          }
           if (data.apkUrl && /^https:\/\//.test(data.apkUrl)) {
-            ["hero-apk-btn", "band-apk-btn", "footer-apk-btn"].forEach(function (id) {
+            ["top-apk-btn", "cta-apk-btn", "modal-apk-btn"].forEach(function (id) {
               var el = document.getElementById(id);
               if (el) el.setAttribute("href", data.apkUrl);
             });
